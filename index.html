@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atrax Company - Coming Soon</title>
+    <style>
+        body {
+            background-color: #000;
+            color: #fff;
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+        }
+        h1 {
+            font-size: 3em;
+            color: #00f;
+        }
+        h2 {
+            font-size: 2em;
+        }
+        .countdown {
+            display: flex;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .countdown-item {
+            text-align: center;
+        }
+        .countdown-item span {
+            display: block;
+            font-size: 2.5em;
+            font-weight: bold;
+        }
+        .countdown-item label {
+            font-size: 0.8em;
+            color: #ccc;
+        }
+        input[type="email"] {
+            padding: 10px;
+            width: 250px;
+            margin: 20px 0;
+            border: none;
+            border-radius: 20px;
+            font-size: 1em;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #00f;
+            color: #fff;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 1em;
+        }
+        button:hover {
+            background-color: #00a;
+        }
+        a {
+            color: #00f;
+            text-decoration: none;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h2>Atrax Company</h2>
+    <h2>Coming Soon</h2>
+    <h1>Get Notified<br>When We Launch!</h1>
+
+    <div class="countdown" id="countdown"></div>
+
+    <p>Get notified when site goes live:</p>
+    <input type="email" placeholder="Enter your email">
+    <button>Subscribe</button>
+
+    <a href="https://atraxcompany.com">atraxcompany.com</a>
+
+    <script>
+        // Date de lancement FIXE et GLOBALE : 26 octobre 2025 à 19:55:54 UTC
+        const launchDate = new Date("2025-10-26T19:55:54Z").getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = launchDate - now;
+
+            if (distance < 0) {
+                document.getElementById("countdown").innerHTML = "<h2>Launched!</h2>";
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("countdown").innerHTML = `
+                <div class="countdown-item"><span>${days}</span><label>Days</label></div>
+                <div class="countdown-item"><span>${hours}</span><label>Hours</label></div>
+                <div class="countdown-item"><span>${minutes}</span><label>Minutes</label></div>
+                <div class="countdown-item"><span>${seconds}</span><label>Seconds</label></div>
+            `;
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+    </script>
+</body>
+</html>
